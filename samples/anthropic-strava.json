@@ -1,0 +1,464 @@
+{
+  "tagline": "Original launch ideas built for these two brands, grounded in what made the best AI partner launches of the last two years work.",
+  "sample": true,
+  "pairing": {
+    "a": "Anthropic",
+    "b": "Strava",
+    "cust": "runners, riders and other athletes",
+    "type": "product_in_ours",
+    "typeLabel": "Their product inside ours",
+    "tier": "2",
+    "date": "2027-03-02"
+  },
+  "voices": {
+    "a": {
+      "brand": "Anthropic",
+      "tone": "Calm, precise and measured. States facts plainly and lets numbers and customers carry the claim. Serious about safety and reliability without sounding defensive.",
+      "sentence_length": "Medium (15 to 25 words), often two clauses joined by 'and'. Occasional short sentence for emphasis.",
+      "uses": [
+        "help",
+        "trusted",
+        "reliable",
+        "safely",
+        "today",
+        "to date",
+        "teams",
+        "plain specifics"
+      ],
+      "avoids": [
+        "exclamation marks",
+        "hype words",
+        "unmeasurable superlatives",
+        "emoji",
+        "vague futurism"
+      ],
+      "structure": "Plain headline naming both parties and what happens. Lead with the concrete fact, then specifics, then quotes, then how to get started.",
+      "note": "Measured and specific: facts first, no hype, safety stated as a practice rather than a slogan.",
+      "source": "library"
+    },
+    "b": {
+      "brand": "Strava",
+      "tone": "Upbeat and athlete-first. Celebrates effort and the community around it, and frames product news around what athletes can now do.",
+      "sentence_length": "Long, information-dense title-case headlines that join two ideas with a colon or semicolon. Short, direct body sentences.",
+      "uses": [
+        "athletes",
+        "community",
+        "new",
+        "discover",
+        "explore",
+        "personalized",
+        "training insights",
+        "partner"
+      ],
+      "avoids": [
+        "exclamation marks",
+        "rhetorical questions",
+        "technical jargon"
+      ],
+      "structure": "Headline names the partner and the benefit, then a short lead on what athletes can now do, then feature details.",
+      "note": "Athlete-first and energetic, with dense headlines and plain, short body copy.",
+      "source": "web"
+    }
+  },
+  "plan": {
+    "only_together": {
+      "insight": "Strava holds the most complete record most athletes have of their own training, and logging every session is already a habit. Claude is built to read a long record carefully and give a candid answer, including 'rest' or 'I'm not sure.' Together they can offer something neither has alone: an honest second opinion on your training that has read all of it.",
+      "reasoning": "Connecting an AI to a fitness app is now common, so access can't be the story. Candor can. Athletes are surrounded by tools that push them to do more; a training read that will tell them to do less is new, and it fits both brands. Strava stays the record and the community; Claude stays the careful reader. That is a claim a different pair would struggle to make with a straight face."
+    },
+    "concepts": [
+      {
+        "level": "Focused",
+        "name": "Ask Your Log",
+        "one_liner": "Strava subscribers connect their training history to Claude and ask the questions their watch can't answer.",
+        "idea": "A Strava connector in Claude, launched to Strava subscribers who opt in. Athletes ask plain questions ('Why did Sunday's long run fall apart?', 'Am I ready to race in three weeks?') and Claude reads months of activities before answering, linking back to the exact sessions in Strava. Every answer shows which activities it used, so athletes can check its work.",
+        "format": "Product launch with a coach-led demo",
+        "day_one_proof": "A closed pilot with [number] Strava subscribers runs for six weeks before launch. Launch day shares what they asked most and three real exchanges, published with the athletes' permission.",
+        "demo": "A 90-second screen recording: one athlete's real question, Claude reading 12 weeks of runs, and the answer pointing to the four sessions that explain it.",
+        "launch_size": "Light to standard: launch posts from both brands, a help article, and the demo video. No event.",
+        "sequence": [
+          {
+            "when": "8 weeks before",
+            "what": "Agree privacy defaults and the pilot group",
+            "who": "Strava product, Anthropic partnerships"
+          },
+          {
+            "when": "6 weeks before",
+            "what": "Closed pilot opens to [number] subscribers",
+            "who": "Strava product"
+          },
+          {
+            "when": "2 weeks before",
+            "what": "Pick the three pilot exchanges to publish; record the demo",
+            "who": "Both marketing teams"
+          },
+          {
+            "when": "Launch day",
+            "what": "Opt-in for all subscribers; posts and demo from both brands",
+            "who": "Both"
+          },
+          {
+            "when": "Day 30",
+            "what": "Share connection and usage numbers with Strava's team",
+            "who": "Anthropic partnerships"
+          }
+        ],
+        "plays_used": [
+          "One job per partner",
+          "A place to be found",
+          "Share usage back",
+          "Partner announces in its own voice"
+        ],
+        "reasoning": "This is the smallest version that still proves the idea. Real pilot exchanges give it proof on day one, and the opt-in keeps risk low while both teams learn which questions matter most.",
+        "risk": "Athletes may read answers as medical advice. Every answer about pain or injury points to a professional, and the launch copy says so plainly."
+      },
+      {
+        "level": "Bigger bet",
+        "name": "Honest Splits",
+        "one_liner": "Six endurance creators hand their full training history to Claude, live, and ask the question they've been avoiding.",
+        "idea": "A six-week creator series through the spring race build. Each week one well-known runner or rider opens their real Strava history on stream and asks Claude the uncomfortable question: 'Why do I always fade at 30K?', 'Am I overtraining?', 'Should I skip this race?' The creator reacts, argues and decides on camera. Viewers can ask their own log the same question the same day.",
+        "format": "Creator collaboration, weekly episodes",
+        "day_one_proof": "Episode one goes live on launch day with a creator's real data and an answer nobody scripted. The pilot exchanges from 'Ask Your Log' run alongside it.",
+        "demo": "The episode is the demo: a real record, a hard question and a candid answer, start to finish.",
+        "launch_size": "Standard: launch posts, six episodes, a weekly social cut, and the help article.",
+        "sequence": [
+          {
+            "when": "10 weeks before",
+            "what": "Sign six creators across running, cycling and triathlon; get data consent",
+            "who": "Strava creator team"
+          },
+          {
+            "when": "6 weeks before",
+            "what": "Closed pilot opens; creators connect their history",
+            "who": "Strava product"
+          },
+          {
+            "when": "Launch day",
+            "what": "Episode one live; opt-in opens for subscribers",
+            "who": "Both"
+          },
+          {
+            "when": "Weeks 2 to 6",
+            "what": "One episode a week, timed to the spring race build",
+            "who": "Strava creator team, Anthropic social"
+          },
+          {
+            "when": "Day 60",
+            "what": "Publish 'What athletes asked': aggregated themes from opted-in athletes",
+            "who": "Both, with Strava's insights team"
+          }
+        ],
+        "plays_used": [
+          "Live demo with a famous app",
+          "One job per partner",
+          "Partner announces in its own voice",
+          "Share usage back"
+        ],
+        "reasoning": "Creators give the launch reach without a press event, and an unscripted answer is more believable than any claim either brand can make. Timing it to the spring build means athletes have a real question when they see it. The Day 60 report gives the story a second moment built from real use.",
+        "risk": "An answer on stream could be wrong. Creators see the activities Claude used and can push back on camera, which shows the checking habit instead of hiding it."
+      },
+      {
+        "level": "Ambitious",
+        "name": "The Race-Morning Card",
+        "one_liner": "At a major marathon expo, runners ask their log one last question and leave with a printed, personal race plan.",
+        "idea": "A two-day booth at a spring marathon expo. Runners connect their Strava history, ask Claude how to run tomorrow, and get a pocket card printed on the spot: target pace by segment, where they've faded before, and one line of candid advice. The cards are a limited drop, numbered and co-branded, and runners post them before the start. After the race, Strava shows how each runner's day compared with their card.",
+        "format": "Live activation and limited physical drop",
+        "day_one_proof": "Opt-in has been live for eight weeks, so the booth runs on a product people already use. The Day 60 'What athletes asked' report lands the week before the race.",
+        "demo": "Every visitor gets the demo in their own hands: their record, their question, their card.",
+        "launch_size": "Full: expo booth, printed drop, race-week social, and press around the post-race comparison.",
+        "sequence": [
+          {
+            "when": "Launch day",
+            "what": "'Ask Your Log' opt-in launch",
+            "who": "Both"
+          },
+          {
+            "when": "Weeks 1 to 6",
+            "what": "'Honest Splits' creator series",
+            "who": "Strava creator team"
+          },
+          {
+            "when": "6 weeks before the race",
+            "what": "Book the expo, design the card, test printing at scale",
+            "who": "Both event teams"
+          },
+          {
+            "when": "Race weekend",
+            "what": "Booth and card drop; runners post their cards",
+            "who": "Both"
+          },
+          {
+            "when": "Race +7 days",
+            "what": "Post-race comparison: how runners' days matched their cards, in aggregate",
+            "who": "Strava insights, Anthropic comms"
+          }
+        ],
+        "plays_used": [
+          "Live demo with a famous app",
+          "Partner announces in its own voice",
+          "Share usage back",
+          "A place to be found"
+        ],
+        "reasoning": "This turns the idea into something physical that runners keep and share at the moment they care most. It only works after the product has been live long enough to be trusted, which is why it comes last.",
+        "risk": "Booth lines and printing failures on race weekend. Test throughput at a smaller race first, and cap the drop at a number the booth can serve."
+      }
+    ],
+    "recommendation": {
+      "level": "Bigger bet",
+      "reasoning": "A standard launch can support a creator series but not an expo. 'Honest Splits' carries the pilot proof from 'Ask Your Log', adds the live demo that makes candor believable, and earns the Day 60 report. If the series and the report land, 'The Race-Morning Card' becomes the next season's launch rather than a gamble now."
+    },
+    "calendar": {
+      "timing_note": "Tuesday, March 2 sits in the spring marathon build, when runners are deep in training and asking whether they are ready. That is the moment this idea is for, so the date holds.",
+      "used": [
+        {
+          "moment": "Daylight saving time starts (Mar 14)",
+          "how": "Clocks go forward and evening runs come back in the US. Time Honest Splits Episode 2 for that week, with a creator asking how to restart evening training without overdoing it."
+        },
+        {
+          "moment": "International Women’s Day (Mar 8)",
+          "how": "Feature a women’s endurance creator in the first week of Honest Splits, as part of the series rather than a separate campaign."
+        }
+      ],
+      "avoid": [
+        {
+          "moment": "Super Bowl week (expected Feb 14)",
+          "why": "Pre-launch teasers would compete with the biggest ad week of the year. Hold all teasers until after Presidents’ Day."
+        },
+        {
+          "moment": "Pi Day (Mar 14)",
+          "why": "A playful tie-in would undercut the candid tone, and it shares a day with the clock change, which matters more to athletes."
+        }
+      ]
+    },
+    "copy": {
+      "a": {
+        "voice_note": "Measured and specific: it says what Claude reads and how athletes can check it, with no hype.",
+        "pieces": [
+          {
+            "asset": "Launch post: headline and opening",
+            "channel": "Anthropic news",
+            "text": "Strava and Claude: an honest read of your training\n\nStarting today, Strava subscribers can connect their training history to Claude. Ask a question about your training, and Claude reads the relevant activities before it answers, linking to each session it used so you can check its reasoning.\n\nSometimes the answer is to rest."
+          },
+          {
+            "asset": "Social post",
+            "channel": "Claude on LinkedIn and X",
+            "text": "Strava subscribers can now connect their training history to Claude.\n\nAsk why a run felt hard or whether you're ready to race. Claude reads the sessions that matter and shows you which ones it used."
+          }
+        ]
+      },
+      "b": {
+        "voice_note": "Athlete-first with a dense, title-case headline and short, energetic body lines.",
+        "pieces": [
+          {
+            "asset": "Launch post: headline and opening",
+            "channel": "Strava press and blog",
+            "text": "Strava Now Works With Claude: Subscribers Can Ask Their Training History Anything\n\nYour training log just got a second opinion. Starting today, Strava subscribers can connect to Claude and ask about their runs, rides and workouts. Every answer links back to the activities behind it."
+          },
+          {
+            "asset": "Episode one announcement",
+            "channel": "Strava Instagram and YouTube",
+            "text": "Honest Splits, Episode 1.\n\n[Creator] has faded at 30K in four straight marathons. Today they open their full Strava history to Claude and ask why.\n\nWatch live at [time]. Then ask your own log."
+          }
+        ]
+      },
+      "joint": {
+        "voice_note": "Strava's athlete-first energy with Anthropic's plain specifics: a short hook, then exactly what happens.",
+        "pieces": [
+          {
+            "asset": "Joint announcement headline and line",
+            "channel": "Both brands' launch posts",
+            "text": "Your training, read honestly.\n\nStrava holds the record. Claude reads it carefully. Starting today, athletes can ask the questions their watch can't answer."
+          },
+          {
+            "asset": "Help article opening",
+            "channel": "Strava support",
+            "text": "Connect your Strava history to Claude to ask questions about your training. You choose what to share, and private activities stay private. Answers about pain or injury will always point you to a professional."
+          }
+        ]
+      }
+    },
+    "measures": [
+      {
+        "metric": "Subscribers who connect in the first 30 days",
+        "why": "Shows whether the idea pulls athletes in, not just viewers."
+      },
+      {
+        "metric": "Questions per connected athlete per week",
+        "why": "Repeat questions mean the answers are worth coming back for."
+      },
+      {
+        "metric": "Share of answers athletes rate as useful",
+        "why": "Candor only works if athletes find it helpful, including when the answer is 'rest'."
+      },
+      {
+        "metric": "Episode views and same-day connections",
+        "why": "Tells both teams whether the creator series drives use, not just reach."
+      }
+    ]
+  },
+  "calendar": {
+    "window": {
+      "from": "2027-02-09",
+      "to": "2027-03-23",
+      "days": 21
+    },
+    "moments": [
+      {
+        "date": "2027-02-09",
+        "name": "Safer Internet Day",
+        "kind": "observance",
+        "region": "Global",
+        "themes": [
+          "online safety",
+          "kids",
+          "trust",
+          "privacy"
+        ],
+        "offset": -21
+      },
+      {
+        "date": "2027-02-14",
+        "name": "Valentine's Day",
+        "kind": "social",
+        "region": "Global",
+        "themes": [
+          "love",
+          "relationships",
+          "gifting",
+          "retail"
+        ],
+        "offset": -16
+      },
+      {
+        "date": "2027-02-14",
+        "name": "Super Bowl Sunday (expected)",
+        "kind": "cultural",
+        "region": "US",
+        "themes": [
+          "sports",
+          "advertising",
+          "pop culture"
+        ],
+        "note": "The biggest US ad moment. Launches compete with the noise that week.",
+        "offset": -16
+      },
+      {
+        "date": "2027-02-15",
+        "name": "Presidents' Day",
+        "kind": "holiday",
+        "region": "US",
+        "themes": [
+          "retail",
+          "deals"
+        ],
+        "offset": -15
+      },
+      {
+        "date": "2027-03-08",
+        "name": "International Women's Day",
+        "kind": "observance",
+        "region": "Global",
+        "themes": [
+          "women",
+          "equity",
+          "leadership"
+        ],
+        "offset": 6
+      },
+      {
+        "date": "2027-03-10",
+        "name": "Eid al-Fitr (approximate)",
+        "kind": "cultural",
+        "region": "Global",
+        "themes": [
+          "family",
+          "celebration",
+          "food",
+          "gifting"
+        ],
+        "note": "Depends on moon sighting and can move by a day.",
+        "offset": 8
+      },
+      {
+        "date": "2027-03-14",
+        "name": "Pi Day",
+        "kind": "social",
+        "region": "Global",
+        "themes": [
+          "math",
+          "science",
+          "education",
+          "food"
+        ],
+        "offset": 12
+      },
+      {
+        "date": "2027-03-14",
+        "name": "Daylight saving time starts",
+        "kind": "seasonal",
+        "region": "US",
+        "themes": [
+          "outdoors",
+          "evenings",
+          "fitness",
+          "routines"
+        ],
+        "note": "Clocks go forward; evenings get lighter.",
+        "offset": 12
+      },
+      {
+        "date": "2027-03-17",
+        "name": "St. Patrick's Day",
+        "kind": "social",
+        "region": "US, Ireland",
+        "themes": [
+          "celebration",
+          "food",
+          "drink"
+        ],
+        "offset": 15
+      },
+      {
+        "date": "2027-03-20",
+        "name": "International Day of Happiness",
+        "kind": "observance",
+        "region": "Global (UN)",
+        "themes": [
+          "wellbeing",
+          "happiness"
+        ],
+        "offset": 18
+      }
+    ],
+    "months": [
+      {
+        "month": 2,
+        "name": "Black History Month",
+        "region": "US, Canada",
+        "themes": [
+          "Black history",
+          "culture",
+          "community"
+        ],
+        "inLaunchMonth": false
+      },
+      {
+        "month": 3,
+        "name": "Women's History Month",
+        "region": "US, UK",
+        "themes": [
+          "women",
+          "history",
+          "leadership"
+        ],
+        "inLaunchMonth": true
+      }
+    ]
+  },
+  "process": {
+    "library": {
+      "launches": 15,
+      "underperformed": 2
+    },
+    "note": "Written by hand following the same method; regenerate with scripts/plan.js for the full record."
+  }
+}

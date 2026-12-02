@@ -1,0 +1,9 @@
+{
+  "name": "collab-lab",
+  "private": true,
+  "description": "Partner launch plans grounded in what made the best AI partner launches work.",
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0"
+  }
+}

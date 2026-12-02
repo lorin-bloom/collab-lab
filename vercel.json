@@ -1,5 +1,8 @@
 {
   "rewrites": [
     { "source": "/anthropic", "destination": "/share/anthropic-snowflake/index.html" }
-  ]
+  ],
+  "functions": {
+    "api/plan.js": { "maxDuration": 300, "includeFiles": "rules.md" }
+  }
 }

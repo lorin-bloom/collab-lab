@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Collab Lab</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230b0b0c'/%3E%3Cpath d='M9 29 17 11h6l-8 18z' fill='%23fff'/%3E%3Cpath d='M19 29l8-18h6l-8 18z' fill='%2314b8a6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -241,6 +242,51 @@ input[type=text], input[type=date], .opts label{border-radius:10px}
 .draft{border-radius:10px}
 .angle{border-radius:8px}
 .btn{border-radius:10px}
+
+/* Collab Lab studio look (matches the main site): white page, heavy tight type, soft grey tiles, one teal accent. */
+:root{
+  --paper:#ffffff; --card:#f4f4f5; --ink:#0b0b0c; --muted:#6e6e76; --hair:#e4e4e7;
+  --violet:#0f9488; --violet-soft:#e7f6f4; --sand:#f4f4f5; --sand-ink:#6e6e76;
+  --shadow:none;
+}
+body{background:#fff; font-size:15.5px}
+.wrap{max-width:1080px}
+h1,h2,h3{font-weight:700; letter-spacing:-0.045em}
+.top{align-items:center; padding:22px 0 56px}
+.word{font-size:19px !important; font-weight:800; letter-spacing:-0.04em; gap:10px}
+.word::before{width:32px; height:32px; border-radius:0; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230b0b0c'/%3E%3Cpath d='M9 29 17 11h6l-8 18z' fill='%23fff'/%3E%3Cpath d='M19 29l8-18h6l-8 18z' fill='%2314b8a6'/%3E%3C/svg%3E") center/contain no-repeat}
+.tabs{gap:26px}
+.tabs a{font-size:15px; color:#2a2a2e; border-bottom-width:2px}
+.tabs a[aria-current="page"]{border-bottom-color:var(--violet)}
+.hero{margin-bottom:56px}
+.hero h1, .form h1{font-size:clamp(44px,6.6vw,88px); line-height:.98; font-weight:800; letter-spacing:-0.06em; margin:16px 0 22px}
+.hero h1 .x{color:var(--violet); font-weight:300}
+.meta{gap:8px}
+.meta span{background:#f4f4f5; border-radius:999px; padding:6px 13px; color:var(--ink); font-size:13.5px; font-weight:500}
+.meta span + span::before{display:none}
+.tag{background:var(--violet-soft); color:#0b6d64}
+.btn{border-radius:999px; border:0; background:#f4f4f5; padding:13px 22px; font-weight:600; font-size:15px}
+.btn:hover{background:#ececee}
+.btn.primary, .btn.primary:hover{background:var(--ink); color:#fff}
+.btn.primary:hover{background:#26262b}
+.sec{margin:0 0 24px}
+.sec h2{font-size:clamp(30px,3.8vw,46px); font-weight:800; letter-spacing:-0.05em; line-height:1}
+.line, .tl, .fit, .sc-wrap{border-radius:28px}
+.line{padding:44px}
+.line blockquote{font-size:clamp(22px,2.6vw,32px); font-weight:700; letter-spacing:-0.035em; line-height:1.2}
+.why{border-top-color:#e4e4e7}
+.hook, .kpi, .asset, .play, .rule, .spk, .fast{border-radius:20px}
+.hook .name h3, .play h3{font-size:20px; letter-spacing:-0.035em}
+.kpi h3, .rule h3{font-size:18px; letter-spacing:-0.03em}
+.draft{background:#fff; border-color:transparent; border-radius:16px}
+.angle{background:#fff; border-radius:12px}
+.sc th{background:#f4f4f5}
+.sc td .chip{background:#fff}
+input[type=text], input[type=date]{background:#f4f4f5; border:0; border-radius:14px}
+.opts label{background:#f4f4f5; border:0; border-radius:14px}
+.opts label:has(input:checked){background:#fff; box-shadow:0 0 0 2px var(--ink)}
+.field > label, .field .lab{font-size:17px; font-weight:600}
+.mini{border-radius:999px}
 </style>
 </head>
 <body>
