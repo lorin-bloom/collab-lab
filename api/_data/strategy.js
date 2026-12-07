@@ -70,7 +70,9 @@ const QUALITY_BAR = [
   ["Only this pair", "The hook is a claim only these two companies can make. Generic access or alliance launches were copied by rivals or forgotten."],
   ["The partner keeps its own experience", "The partner's brand and systems stay in charge of the moment its customers care about most."],
   ["Answer the biggest worry", "The audience's main concern is named and answered on day one."],
-  ["A second moment", "There is a planned follow-up with results (usage, a conversion number, an expansion), so the story has somewhere to go."]
+  ["Both sides gain", "Each company gets something it can count on, tied to how it makes money, and any overlap between them is named and handled. Partnerships where one side carried the cost and the other got the credit stalled after launch."],
+  ["In their own words", "Both companies would recognize themselves: products described in their own vocabulary, copy in their own voice, and a launch that follows how each of them actually launches."],
+  ["A second moment","There is a planned follow-up with results (usage, a conversion number, an expansion), so the story has somewhere to go."]
 ];
 
 const LEVELS = ["Focused", "Bigger bet", "Ambitious"];

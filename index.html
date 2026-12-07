@@ -546,6 +546,10 @@ function renderPlan(d){
       <span class="k">Only these two</span>
       <p class="big">${esc(P.only_together.insight)}</p>
       <p class="why">${esc(P.only_together.reasoning)}</p>
+      ${P.fit ? `<div class="two">
+        <div class="panel"><span class="k">Where they overlap</span><ul><li><b>The overlap</b>${esc(P.fit.overlap)}</li><li><b>How the plan handles it</b>${esc(P.fit.resolution)}</li></ul></div>
+        <div class="panel"><span class="k">What each side gains</span><ul><li><b>${esc(s.a)}</b>${esc(P.fit.gains_a)}</li><li><b>${esc(s.b)}</b>${esc(P.fit.gains_b)}</li></ul></div>
+      </div>` : ""}
     </section>
 
     <section class="block" id="concepts">
@@ -567,6 +571,8 @@ function renderPlan(d){
       <div class="block-h"><h2>How we'll know it worked</h2><span class="num">${(P.measures||[]).length} measures</span></div>
       <div class="kpis">${kpis}</div>
     </section>
+
+    ${(P.facts||[]).length ? `<section class="block" id="facts"><div class="panel"><span class="k">What's real today</span><ul>${P.facts.map(f => `<li>${esc(f.fact)}${/^https?:\/\//.test(f.source || "") ? ` <a href="${esc(f.source)}" target="_blank" rel="noopener">Source</a>` : ""}</li>`).join("")}</ul><p class="months">Everything else in this plan is a recommendation.</p></div></section>` : ""}
 
     <p class="footnote">${d.sample ? "Hypothetical plan made as a work sample. It is not affiliated with or endorsed by either company. " : ""}Copy is a draft for both teams to adapt and approve. Targets are set with the partner at kickoff.</p>
     <p class="status" id="status" role="status"></p>

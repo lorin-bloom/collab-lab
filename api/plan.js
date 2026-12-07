@@ -50,10 +50,12 @@ const PLAN_SCHEMA = obj({
     plays_used: arr(S),
     reasoning: S, risk: S
   })),
+  fit: obj({ overlap: S, resolution: S, gains_a: S, gains_b: S }),
   recommendation: obj({ level: { type: "string", enum: LEVELS }, reasoning: S }),
   calendar: obj({ timing_note: S, used: arr(obj({ moment: S, how: S })), avoid: arr(obj({ moment: S, why: S })) }),
   copy: obj({ a: COPY_SET, b: COPY_SET, joint: COPY_SET }),
-  measures: arr(obj({ metric: S, why: S }))
+  measures: arr(obj({ metric: S, why: S })),
+  facts: arr(obj({ fact: S, source: S }))
 });
 const CHECK_SCHEMA = obj({
   originality: arr(obj({ level: S, closest_launch: S, overlap: { type: "string", enum: ["none", "partial", "copy"] }, why: S, fix: S })),
@@ -114,18 +116,23 @@ async function voiceFor(run, name) {
     const tool = /haiku/.test(MODEL) ? { type: "web_search_20250305", name: "web_search", max_uses: SEARCHES } : { type: "web_search_20260209", name: "web_search", max_uses: SEARCHES };
     const text = await ask(run, `voice: ${name}`, {
       effort: EFFORT.voice, maxTokens: 8000, tools: [tool],
-      system: "You build short brand voice profiles for copywriters. Base every observation on what you actually read in the brand's own recent launch posts, website and social posts. Do not guess.",
-      user: `Build a voice profile for the brand "${name}". Search for its recent product or partnership launch posts, its website copy and its social posts.
+      system: "You build short brand profiles for partner marketers: how a brand sounds, how it describes its products, how it launches, and how it makes money. Base every observation on what you actually read, preferring the brand's own newsroom, blog, changelog, product pages and social posts. Do not guess.",
+      user: `Build a brand profile for "${name}". Search its own recent product and partnership announcements, product pages and social posts. The same reading covers every key below, so don't search separately for each.
 
 Reply with only a JSON object in a \`\`\`json block, with these keys:
-"tone" (one or two sentences), "sentence_length" (typical length and rhythm), "uses" (6 to 10 words or phrases it uses often), "avoids" (4 to 6 kinds of words or styles it avoids), "structure" (how its launch posts are usually built), "note" (one sentence a copywriter can keep in mind).
-If you cannot find enough of the brand's own writing, say so in "note" and keep the profile general.`
+"tone" (one or two sentences), "sentence_length" (typical length and rhythm), "uses" (6 to 10 words or phrases it uses often), "avoids" (4 to 6 kinds of words or styles it avoids), "structure" (how its launch posts are usually built), "note" (one sentence a copywriter can keep in mind),
+"positioning" (how it describes its main products and what makes them different, in its own words, in two sentences),
+"launch_pattern" (how it actually launches products and partnerships: formats, channels, who announces, demos, gating, events and when they run, in two sentences),
+"business" (how it makes money and what a partnership has to do for it commercially, in one or two sentences),
+"facts" (2 to 4 recent, dated facts a partner plan could build on, each as {"fact": "...", "source": "URL you read"}).
+If you cannot find enough, say so in "note", keep the profile general, and leave "facts" empty rather than guess.`
     });
     const v = parseLooseJson(text);
-    return { brand: name, tone: clean(v.tone, 400), sentence_length: clean(v.sentence_length, 200), uses: (v.uses || []).slice(0, 10).map(x => clean(x, 60)), avoids: (v.avoids || []).slice(0, 6).map(x => clean(x, 80)), structure: clean(v.structure, 300), note: clean(v.note, 240), source: "web", searches: run.searches - searchesBefore };
+    const facts = (Array.isArray(v.facts) ? v.facts : []).filter(f => f && /^https?:\/\//.test(String(f.source || ""))).slice(0, 4).map(f => ({ fact: clean(f.fact, 240), source: clean(f.source, 300) }));
+    return { brand: name, tone: clean(v.tone, 400), sentence_length: clean(v.sentence_length, 200), uses: (v.uses || []).slice(0, 10).map(x => clean(x, 60)), avoids: (v.avoids || []).slice(0, 6).map(x => clean(x, 80)), structure: clean(v.structure, 300), note: clean(v.note, 240), positioning: clean(v.positioning, 400), launch_pattern: clean(v.launch_pattern, 400), business: clean(v.business, 300), facts, source: "web", searches: run.searches - searchesBefore };
   } catch (e) {
     console.error("voice", name, e && e.message);
-    return { brand: name, tone: "Clear and direct.", sentence_length: "Short to medium.", uses: [], avoids: ["hype", "unmeasurable superlatives"], structure: "", note: "No voice profile could be built, so this copy uses a neutral, plain voice.", source: "fallback" };
+    return { brand: name, tone: "Clear and direct.", sentence_length: "Short to medium.", uses: [], avoids: ["hype", "unmeasurable superlatives"], structure: "", note: "No brand profile could be built, so this copy uses a neutral, plain voice.", positioning: "", launch_pattern: "", business: "", facts: [], source: "fallback" };
   }
 }
 
@@ -153,7 +160,8 @@ function bannedNames(a, b) {
 }
 const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const nameRe = (t, flags) => new RegExp(`(^|[^A-Za-z])${reEsc(t)}(?![A-Za-z])`, flags);
-function findNames(value, banned) { const text = JSON.stringify(value); return banned.filter(t => nameRe(t).test(text)); }
+// Source URLs are left out of the check: a link to a brand's own page can contain other names in its path.
+function findNames(value, banned) { const text = JSON.stringify(value).replace(/https?:\/\/[^\s"]+/g, ""); return banned.filter(t => nameRe(t).test(text)); }
 function stripNames(value, names) {
   let text = JSON.stringify(value);
   names.forEach(t => { text = text.replace(nameRe(t, "g"), "$1another company"); });
@@ -171,6 +179,15 @@ What a plan must do:
 - Every concept states its day-one proof, its demo, the launch size, and a sequence relative to launch day (for example "4 weeks before", "Launch day", "Day 30"). Sequence steps name the team or company that owns them.
 - Explain the reasoning behind each recommendation in terms of strategy: audience, timing, proof, risk, why this pair. Never name, cite or allude to specific past launches or other companies. Only the two brands in this pairing may be named.
 - Recommend one concept for the launch size the team can support, and say why.
+
+Grounding in the two real companies (from the brand profiles):
+- Describe each company's products the way that company describes them, using its own vocabulary from the profile. No generic AI marketing language and no ad-agency slogans neither company would publish.
+- Name where the two companies overlap or compete, and say how the plan handles it (fit.overlap, fit.resolution). If they don't overlap, say what each could have done alone instead.
+- Say what each company gains commercially, tied to how it makes money (fit.gains_a, fit.gains_b). A plan only one side profits from won't get past either side's review.
+- Launch the way these companies actually launch: follow each profile's launch pattern (formats, channels, who announces, gating, events) rather than a generic launch checklist.
+- Test every recommendation: if it would read the same with two other companies' names, make it more specific to these two.
+- Fit the deliverables, channels and measures to this partnership's type, audience and goal. A consumer collaboration is not measured like a B2B co-sell; don't default to pipeline metrics or a sales kit unless the partnership is sold to businesses.
+- In "facts", list 2 to 5 real, dated facts the plan builds on, taken only from the profiles, with their source URLs. Everything else in the plan is a recommendation, so write it as one.
 
 Timing and the calendar:
 - You get the holidays, observances and cultural moments within three weeks of the launch date, with exact dates. Use a moment only when it genuinely fits these two brands and their audience; a forced tie-in is worse than none. It is fine to use none.
@@ -198,7 +215,11 @@ function brief(s, va, vb, T, cal) {
   Sentence length: ${v.sentence_length}
   Uses: ${v.uses.join(", ") || "n/a"}
   Avoids: ${v.avoids.join(", ") || "n/a"}
-  Launch post structure: ${v.structure || "n/a"}`;
+  Launch post structure: ${v.structure || "n/a"}
+  Positioning, in its words: ${v.positioning || "n/a"}
+  How it launches: ${v.launch_pattern || "n/a"}
+  How it makes money: ${v.business || "n/a"}
+  Sourced facts: ${(v.facts || []).map(f => `${f.fact} (${f.source})`).join("; ") || "none found"}`;
   const rel = n => n === 0 ? "launch day" : n < 0 ? `${-n} days before launch` : `${n} days after launch`;
   const moments = cal.moments.map(m => `- ${m.date} (${rel(m.offset)}): ${m.name} [${m.kind}; ${m.region}; themes: ${m.themes.join(", ")}]${m.note ? ` ${m.note}` : ""}`).join("\n") || "- none";
   const months = cal.months.map(m => `- ${m.name} [${m.region}; themes: ${m.themes.join(", ")}]${m.note ? ` ${m.note}` : ""}${m.inLaunchMonth ? " (launch month)" : ""}`).join("\n") || "- none";
@@ -255,7 +276,7 @@ ${JSON.stringify(plan)}
 Check:
 1. Originality: for each concept, the closest past launch id, the overlap (none, partial, copy), why, and a fix that makes it original if overlap is partial or copy.
 2. Quality bar: one entry per criterion, using the criterion's exact name from the quality bar, pass or gap for the recommended concept, with a note and a fix.
-3. Other: any invented metric, quote or product fact, any company named other than the two brands, any reference to a past launch, a calendar date not in the list or a forced holiday tie-in, copy that breaks a voice profile or a messaging rule, a "why only these two" that another pair could claim.`
+3. Other: any invented metric, quote or product fact, any company named other than the two brands, any reference to a past launch, a calendar date not in the list or a forced holiday tie-in, copy that breaks a voice profile or a messaging rule, a "why only these two" that another pair could claim, a recommendation that would read the same for any two companies, product descriptions that don't match how the company describes itself, a launch plan that ignores a brand's own launch pattern, a "fact" that isn't in the brand profiles or lacks a source.`
   });
 }
 const gapsOf = c => [
