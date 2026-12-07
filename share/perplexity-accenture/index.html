@@ -364,11 +364,17 @@ main a:hover{text-decoration-color:var(--violet)}
 .real{margin:48px 0 12px}
 .real ul{margin:0; padding-left:18px; display:grid; gap:6px; font-size:13.5px; color:#3a3a40}
 .real li:last-child{color:var(--ink); font-weight:500}
-.glance{display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:12px; margin:0 0 12px}
-.glance > div{background:var(--ink); color:#fff; border-radius:20px; padding:22px 24px}
-.glance .k{display:block; font-family:var(--mono); font-size:12px; color:#5eead4; margin-bottom:8px}
+.glance{display:grid; grid-template-columns:1.6fr 1fr; gap:12px; margin:0 0 12px}
+.glance > div{background:var(--card); border-radius:20px; padding:22px 24px}
+.glance .k, .tactics .k{display:block; font-family:var(--mono); font-size:12px; color:var(--violet); margin-bottom:8px}
 .glance p{margin:0; font-size:16px; line-height:1.45; font-weight:500; letter-spacing:-0.015em}
 .glance b{font-weight:700}
+.tactics{display:grid; grid-template-columns:repeat(6,1fr); gap:8px; margin:0 0 12px}
+.tactics > div{border:1px solid var(--hair); border-radius:16px; padding:14px 14px 16px; font-size:12.5px; line-height:1.4; color:var(--muted)}
+.tactics > div.hl{border-color:var(--violet); background:var(--violet-soft)}
+.tactics b{display:block; font-size:14px; font-weight:700; letter-spacing:-0.02em; color:var(--ink); margin-bottom:4px}
+@media (max-width:1000px){ .tactics{grid-template-columns:repeat(3,1fr)} }
+@media (max-width:560px){ .tactics{grid-template-columns:1fr 1fr} }
 .demo .ans{font-size:14.5px; font-weight:400; letter-spacing:0; color:#3a3a40; margin:12px 0 0; line-height:1.5}
 .funnel li b{display:block; font-family:var(--mono); font-size:12px; font-weight:500; color:var(--violet)}
 @media (max-width:860px){ .glance{grid-template-columns:1fr} }
@@ -392,8 +398,15 @@ main a:hover{text-decoration-color:var(--violet)}
 
     <section class="glance" aria-label="The plan at a glance">
       <div><span class="k">The idea</span><p>Accenture sells reinvention. Perplexity gives every answer its sources. Together, banks get AI research they can defend in the boardroom.</p></div>
-      <div><span class="k">The campaign</span><p><b>From research to boardroom:</b> a joint webinar for bank strategy teams, ending in a four-week pilot.</p></div>
       <div><span class="k">The commitment</span><p><b id="g-pipe"></b> in joint pipeline, tracked in a shared QBR. Try the model below.</p></div>
+    </section>
+    <section class="tactics" aria-label="Campaign tactics">
+      <div><span class="k">01 · Prove</span><b>Client zero</b>Accenture's own consultants on Perplexity first; their usage is the launch proof</div>
+      <div><span class="k">02 · Announce</span><b>Alliance launch</b>Both newsrooms and both CEOs, the week of Ask 2027</div>
+      <div><span class="k">03 · Target</span><b>Bank ABM</b>100 accounts: client lead outreach plus LinkedIn to the same list</div>
+      <div class="hl"><span class="k">04 · Engage</span><b>From research to boardroom</b>Joint executive webinar with a live demo</div>
+      <div><span class="k">05 · Convert</span><b>Four-week pilot</b>One team, run by Accenture, seats funded by Perplexity</div>
+      <div><span class="k">06 · Expand</span><b>Results story</b>The first banks' results, then a second industry</div>
     </section>
 
     <section class="fitg">
@@ -401,8 +414,8 @@ main a:hover{text-decoration-color:var(--violet)}
       <div><span class="k">Why it works for both</span><p>Perplexity books Enterprise seats in accounts Accenture already serves. Accenture gets a new <a href="https://newsroom.accenture.com/news/2026/accenture-announces-reinvention-services-leadership">Reinvention Services</a> offer: rolling out Perplexity, connected to client data and governed.</p></div>
     </section>
 
-    <div class="sec"><h2>From research to boardroom</h2></div>
-    <p class="lede">The joint demand campaign for the banking offer. One webinar, one demo, one call to action.</p>
+    <div class="sec"><h2>Tactic 04: From research to boardroom</h2></div>
+    <p class="lede">The tactic that turns the ABM audience into pilots. One webinar, one demo, one call to action.</p>
     <section class="demo">
       <div class="prompt"><span class="k">The live demo, on the webinar</span>"Which of our ten closest competitors launched AI wealth products this year, how are they priced, and where are we exposed?"<p class="ans">Perplexity answers with every figure cited. Computer turns it into a five-slide board brief. Accenture connects it to the bank's own data.</p></div>
       <ol class="funnel">
