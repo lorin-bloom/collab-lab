@@ -1,8 +1,18 @@
 {
   "rewrites": [
-    { "source": "/anthropic", "destination": "/share/anthropic-snowflake/index.html" }
+    {
+      "source": "/anthropic",
+      "destination": "/share/anthropic-snowflake/index.html"
+    },
+    {
+      "source": "/perplexity",
+      "destination": "/share/perplexity-accenture/index.html"
+    }
   ],
   "functions": {
-    "api/plan.js": { "maxDuration": 300, "includeFiles": "rules.md" }
+    "api/plan.js": {
+      "maxDuration": 300,
+      "includeFiles": "rules.md"
+    }
   }
 }
