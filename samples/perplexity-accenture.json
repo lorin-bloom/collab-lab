@@ -1,0 +1,369 @@
+{
+ "tagline": "Original launch ideas built for these two brands, grounded in what made the best AI partner launches of the last two years work.",
+ "sample": true,
+ "full_page": "/perplexity",
+ "pairing": {
+  "a": "Perplexity",
+  "b": "Accenture",
+  "cust": "banks and financial services firms",
+  "type": "services",
+  "typeLabel": "Services",
+  "tier": "1",
+  "date": "2027-04-20"
+ },
+ "voices": {
+  "a": {
+   "brand": "Perplexity",
+   "tone": "Confident, compact and practical. Short declarative lines, then specifics. Accuracy and sources are the recurring promise; enterprise copy stays concrete about security and admin control.",
+   "sentence_length": "Short (5 to 15 words), often stacked fragments in a rhythm.",
+   "uses": [
+    "answers",
+    "accurate",
+    "cited",
+    "sources",
+    "Computer",
+    "connectors",
+    "workflows",
+    "live company data"
+   ],
+   "avoids": [
+    "hype adjectives",
+    "vague futurism",
+    "long paragraphs",
+    "claims without a source"
+   ],
+   "structure": "Headline naming the feature, an availability line by plan, a short paragraph, three example prompts, then 'Learn more' links.",
+   "note": "Short, sourced and practical: what you can now ask or do, who has it, and how it stays secure.",
+   "source": "library"
+  },
+  "b": {
+   "brand": "Accenture",
+   "tone": "Formal, confident and outcome-led. Frames every alliance as helping clients reinvent, and proves commitment with scale: people trained, a named group, the industries served.",
+   "sentence_length": "Long (20 to 35 words) in releases, with a dateline and stock ticker; short and direct in talk tracks.",
+   "uses": [
+    "reinvention",
+    "clients",
+    "at scale",
+    "trusted",
+    "industry",
+    "professionals trained",
+    "business group",
+    "value"
+   ],
+   "avoids": [
+    "casual tone",
+    "consumer framing",
+    "unquantified commitments",
+    "product-first headlines"
+   ],
+   "structure": "Long headline naming both companies and the client outcome, a dateline lead with what Accenture commits, executive quotes, then industries and availability.",
+   "note": "Formal and commitment-led: what Accenture is investing, for which clients, at what scale.",
+   "source": "web"
+  }
+ },
+ "plan": {
+  "only_together": {
+   "insight": "Every consulting slide ends in a source line. Every Perplexity answer comes with its sources. Together, Accenture and Perplexity can set the Footnote Standard for AI in financial services: no AI answer reaches a bank's boardroom without its sources.",
+   "reasoning": "Bank boards already ask where a number came from. Accenture sells trust to the institutions that ask hardest; Perplexity's core product is the cited answer. Sources make AI research checkable, not automatically right, so Accenture's review and the bank's own controls still apply. Another model alliance would be copied in a month. A sourcing standard is a claim only this pair can make."
+  },
+  "fit": {
+   "overlap": "Accenture already backs Anthropic and OpenAI, with dedicated groups and tens of thousands of people trained. A third AI alliance risks reading as more of the same.",
+   "resolution": "Perplexity doesn't compete with those bets. Computer routes work across about 20 models, including theirs, and adds what a model alone doesn't: cited search, licensed data from partners like CB Insights and Similarweb, and connectors to client systems.",
+   "gains_a": "Its core product, cited answers, becomes an industry standard with Accenture's name behind it, plus a route into the banks Accenture already serves and Enterprise seats booked through the alliance.",
+   "gains_b": "An AI offer built on the thing banks buy from it, trust, and new reinvention work: rolling out Perplexity Enterprise, connected to client data and governed."
+  },
+  "concepts": [
+   {
+    "level": "Focused",
+    "name": "Client Zero",
+    "one_liner": "Accenture's financial services teams run on Perplexity Enterprise first, and every AI-assisted deliverable goes out footnoted.",
+    "idea": "Before anything is sold, Accenture uses it. Its financial services consultants research with Perplexity Enterprise, and every AI-assisted deliverable carries its sources. After one quarter, both companies announce the alliance with Accenture's own usage numbers, the way Perplexity announced PayPal's weekly users.",
+    "format": "Internal rollout, then a joint announcement",
+    "day_one_proof": "[number] Accenture professionals live on Perplexity Enterprise, with weekly usage and hours saved on competitive research.",
+    "demo": "A consultant's competitive brief for a bank, every figure footnoted and one click from its source.",
+    "launch_size": "Standard: both newsrooms, a Perplexity customer story and LinkedIn from both CEOs. No event.",
+    "sequence": [
+     {
+      "when": "Jan",
+      "what": "Alliance signed: targets, funding and named leads",
+      "who": "Both alliance teams"
+     },
+     {
+      "when": "Q1",
+      "what": "Financial services teams live on Perplexity Enterprise",
+      "who": "Accenture"
+     },
+     {
+      "when": "Launch day",
+      "what": "Joint announcement led by usage numbers",
+      "who": "Both comms teams"
+     },
+     {
+      "when": "Day 60",
+      "what": "Client-zero customer story",
+      "who": "Perplexity"
+     }
+    ],
+    "plays_used": [
+     "Use it ourselves first, at scale",
+     "Avoid the generic alliance post"
+    ],
+    "reasoning": "The partner's own use at scale is the most credible proof a services firm can offer, and it costs neither side a client risk.",
+    "risk": "It reads as a large seat deal rather than a go-to-market alliance. The announcement has to name what comes next for clients."
+   },
+   {
+    "level": "Bigger bet",
+    "name": "The Footnote Standard",
+    "one_liner": "Accenture and Perplexity launch a standard, not just an alliance: AI research for banks that carries its sources.",
+    "idea": "Client zero becomes the proof for a public standard. Both companies launch the Footnote Standard together, Accenture forms a Perplexity practice with certified people, and one offer goes to banks: footnoted competitive and market research, connected to the bank's own data. It goes to market as a joint executive briefing with a live demo, promoted to about 100 target banks by Accenture client leads and LinkedIn, ending in a four-week pilot. Pilot banks then tell the story in joint customer stories.",
+    "format": "Standard launch, practice and executive briefing program",
+    "day_one_proof": "Accenture's own teams have been footnoting deliverables for a quarter, so the standard launches with usage numbers, not a promise.",
+    "demo": "A bank strategy team asks which of its ten closest competitors launched AI wealth products this year, how they're priced and where it's exposed. Perplexity cites every figure, Computer builds a five-slide board brief, and Accenture connects it to the bank's own data.",
+    "launch_size": "Full: both newsrooms and CEOs on the same day, a Perplexity Ask stage moment, executive briefings and paid LinkedIn to target accounts.",
+    "sequence": [
+     {
+      "when": "Q1",
+      "what": "Client zero: Accenture financial services teams live",
+      "who": "Accenture"
+     },
+     {
+      "when": "Launch day",
+      "what": "Footnote Standard and alliance announced, with usage numbers",
+      "who": "Both"
+     },
+     {
+      "when": "Q2",
+      "what": "First certified practice team; banking offer packaged",
+      "who": "Accenture"
+     },
+     {
+      "when": "Q2 to Q3",
+      "what": "Executive briefings with a live demo for about 100 target banks",
+      "who": "Accenture client leads, Perplexity field marketing"
+     },
+     {
+      "when": "Q3",
+      "what": "First ten four-week pilots",
+      "who": "Accenture delivery"
+     },
+     {
+      "when": "Q4",
+      "what": "Pilot banks share results; second industry picked",
+      "who": "Both"
+     }
+    ],
+    "plays_used": [
+     "Use it ourselves first, at scale",
+     "Give their people something to own",
+     "A named team to call",
+     "Pick an industry and go deep",
+     "Avoid the generic alliance post"
+    ],
+    "reasoning": "It gives the press a story (a standard), the field a reason to call (a briefing with a demo), and clients a low-risk next step (a four-week pilot). Each stage earns the next, and pilot results become the second moment.",
+    "risk": "The standard is read as a promise that cited answers are always right. Every asset says sources make research checkable, and that Accenture's review and the bank's controls still apply."
+   },
+   {
+    "level": "Ambitious",
+    "name": "Reinvention, Footnoted",
+    "one_liner": "Accenture publishes its flagship research footnoted with Perplexity, and the standard spreads beyond banking.",
+    "idea": "Once pilots prove the standard in financial services, Accenture's own flagship annual research is built and published footnoted, with every figure one click from its source. Perplexity hosts the launch on stage, and the standard expands to a second industry chosen from what the first clients showed.",
+    "format": "Flagship research release and multi-industry expansion",
+    "day_one_proof": "Pilot bank results and a year of client-zero usage.",
+    "demo": "Readers open Accenture's report and ask Perplexity about any figure in it.",
+    "launch_size": "Full: Ask stage, Accenture's research launch, press and analyst briefings.",
+    "sequence": [
+     {
+      "when": "Year 2, Q1",
+      "what": "Second industry practice formed",
+      "who": "Accenture"
+     },
+     {
+      "when": "Year 2, launch",
+      "what": "Footnoted flagship research released",
+      "who": "Both"
+     },
+     {
+      "when": "Year 2, Q3",
+      "what": "Standard opened to other research publishers",
+      "who": "Perplexity"
+     }
+    ],
+    "plays_used": [
+     "Pick an industry and go deep",
+     "Give their people something to own"
+    ],
+    "reasoning": "It turns the standard from a sales program into a market position. It only works after banking pilots have proved it, which is why it comes last.",
+    "risk": "Expanding before the first industry has published results dilutes the story. Hold the expansion until pilot banks have shared outcomes."
+   }
+  ],
+  "recommendation": {
+   "level": "Bigger bet",
+   "reasoning": "Client Zero alone is a seat deal; Reinvention, Footnoted needs proof that doesn't exist yet. The Footnote Standard carries client zero as its proof, gives Accenture's field a briefing to sell and Perplexity a standard to own, and its pilot stories earn the ambitious version next year."
+  },
+  "calendar": {
+   "timing_note": "Tuesday, April 20 lands the week after the largest US banks report first-quarter results, when analysts have just pressed them on AI spending and their teams are back from earnings. That's when a sourcing standard is most relevant and least likely to be drowned out.",
+   "used": [
+    {
+     "moment": "Big-bank Q1 earnings (expected week of Apr 12)",
+     "how": "Client leads open the briefing invitation by referencing the AI questions analysts asked on the calls."
+    },
+    {
+     "moment": "Financial Literacy Month (April)",
+     "how": "Not for the launch itself. Use it only in a LinkedIn post on why sourced numbers matter, if it fits."
+    }
+   ],
+   "avoid": [
+    {
+     "moment": "US Tax Day (Apr 15)",
+     "why": "Financial press and bank retail teams are busy, and the earnings calls dominate the same week. Hold the announcement until the following Tuesday."
+    },
+    {
+     "moment": "Earth Day (Apr 22)",
+     "why": "No link to the story, and brand feeds are crowded. Keep launch-week social on the standard."
+    }
+   ]
+  },
+  "copy": {
+   "a": {
+    "voice_note": "Short and declarative: what changes, who has it, and the proof in one line.",
+    "pieces": [
+     {
+      "asset": "Launch post",
+      "channel": "Perplexity on X and LinkedIn",
+      "text": "No AI answer should reach a boardroom without its sources.\n\nWith Accenture, that's now a standard. Starting with financial services.\n\nAccenture has rolled out Perplexity Enterprise to [number] of its people. [link]"
+     },
+     {
+      "asset": "Blog: opening and prompts",
+      "channel": "Perplexity blog",
+      "text": "The Footnote Standard: cited AI research for financial services\n\nAvailable to Enterprise customers through Accenture.\n\nTry Perplexity Enterprise to:\n\"Compare our ten closest competitors' AI wealth products, with pricing.\"\n\"Summarize what regulators said about AI in banking this quarter, with sources.\"\n\"Turn this answer into a five-slide board brief.\""
+     }
+    ]
+   },
+   "b": {
+    "voice_note": "Formal and commitment-led: the dateline, what Accenture invests, and the client outcome.",
+    "pieces": [
+     {
+      "asset": "Newsroom release: headline and lead",
+      "channel": "Accenture newsroom",
+      "text": "Accenture and Perplexity Launch the Footnote Standard to Help Financial Services Firms Reinvent with Trusted, Cited AI Research\n\nNEW YORK and SAN FRANCISCO; April 20, 2027 – Accenture (NYSE: ACN) and Perplexity today announced a strategic alliance and the Footnote Standard: AI-assisted research that Accenture delivers to clients carries its sources, so every figure can be traced and checked. Accenture has deployed Perplexity Enterprise to [number] of its own professionals and will form a dedicated Perplexity practice, starting with financial services."
+     },
+     {
+      "asset": "Talk track",
+      "channel": "Accenture client leads",
+      "text": "One line: footnote your next board pack. Every AI answer sourced, deployed by the people already running your transformation.\n\nAsk: How long does a competitive brief take your strategy team today? Which AI tools have you bought that people don't use? Can your board trace an AI answer back to where it came from?\n\nNext step: a four-week pilot with one team, run by Accenture."
+     }
+    ]
+   },
+   "joint": {
+    "voice_note": "Accenture's client focus in Perplexity's short lines: one invitation, one demo, one next step.",
+    "pieces": [
+     {
+      "asset": "Executive briefing invitation",
+      "channel": "Accenture client leads and LinkedIn to about 100 target banks",
+      "text": "From research to boardroom, footnoted.\n\nA 45-minute briefing for bank strategy and transformation leaders. Watch one question become a sourced board brief, live, on your own competitors.\n\nHosted by Accenture and Perplexity. Ends with an offer: a four-week pilot with one of your teams."
+     },
+     {
+      "asset": "Pilot one-pager headline",
+      "channel": "Leave-behind after the briefing",
+      "text": "Four weeks. One team. Every answer sourced.\n\nAccenture sets up Perplexity Enterprise on your data, under your permissions. Your team runs its real research for a month. You keep the results."
+     }
+    ]
+   }
+  },
+  "measures": [
+   {
+    "metric": "Enterprise seats booked through the alliance",
+    "why": "Perplexity's number: the alliance has to grow seats, not just mentions."
+   },
+   {
+    "metric": "Briefing attendees who start a four-week pilot",
+    "why": "Shows whether the demo turns interest into a next step for Accenture's field."
+   },
+   {
+    "metric": "Pilots that convert to paid rollouts",
+    "why": "The test that both sides make money: seats for Perplexity, deployment work for Accenture."
+   },
+   {
+    "metric": "Weekly active users at Accenture client zero",
+    "why": "The proof behind every claim. If Accenture's own people stop using it, the standard loses its credibility."
+   }
+  ],
+  "facts": [
+   {
+    "fact": "Computer for Enterprise launched March 11, 2026: 20 models, 400+ applications.",
+    "source": "https://x.com/perplexity_ai/status/2031799033489211771"
+   },
+   {
+    "fact": "PayPal runs Perplexity Enterprise with 3,700+ weekly users.",
+    "source": "https://www.perplexity.ai/hub/customers/paypal"
+   },
+   {
+    "fact": "Accenture formed the Accenture Anthropic Business Group in December 2025, with about 30,000 professionals to be trained.",
+    "source": "https://newsroom.accenture.com/news/2025/accenture-and-anthropic-launch-multi-year-partnership-to-drive-enterprise-ai-innovation-and-value-across-industries"
+   },
+   {
+    "fact": "No Perplexity and Accenture alliance has been announced as of December 2026.",
+    "source": ""
+   }
+  ]
+ },
+ "calendar": {
+  "window": {
+   "from": "2027-03-30",
+   "to": "2027-05-11",
+   "days": 21
+  },
+  "moments": [
+   {
+    "date": "2027-04-13",
+    "name": "Big-bank Q1 earnings (expected)",
+    "kind": "business",
+    "region": "US",
+    "themes": [
+     "banking",
+     "earnings"
+    ],
+    "offset": -7
+   },
+   {
+    "date": "2027-04-15",
+    "name": "US Tax Day",
+    "kind": "civic",
+    "region": "US",
+    "themes": [
+     "finance",
+     "taxes"
+    ],
+    "offset": -5
+   },
+   {
+    "date": "2027-04-22",
+    "name": "Earth Day",
+    "kind": "observance",
+    "region": "Global",
+    "themes": [
+     "climate"
+    ],
+    "offset": 2
+   }
+  ],
+  "months": [
+   {
+    "month": 4,
+    "name": "Financial Literacy Month",
+    "region": "US",
+    "themes": [
+     "finance"
+    ],
+    "inLaunchMonth": true
+   }
+  ]
+ },
+ "process": {
+  "library": {
+   "launches": 15,
+   "underperformed": 2
+  },
+  "note": "Written by hand following the same method; regenerate with scripts/plan.js for the full record."
+ }
+}

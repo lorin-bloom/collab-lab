@@ -399,10 +399,10 @@ button,input{font:inherit; color:inherit}
     </div>
 
     <a class="sample-card" href="#sample">
-      <div class="l"><span class="k">Sample plan</span><h3>Anthropic <em>×</em> Strava</h3>
-        <p>A finished plan for a hypothetical partnership: three concepts, copy in both voices and a launch timed around early March.</p>
+      <div class="l"><span class="k">Sample plan</span><h3 id="sc-title">Anthropic <em>×</em> Strava</h3>
+        <p id="sc-text">A finished plan for a hypothetical partnership: three concepts, copy in both voices and a launch timed around early March.</p>
         <span class="btn">Read the sample <span class="arr">→</span></span></div>
-      <div class="r"><div class="mock"><span class="k">Recommended · Bigger bet</span><div style="font-size:22px; font-weight:800; letter-spacing:-.05em; margin:4px 0 8px">Honest Splits</div><div class="ln" style="width:95%"></div><div class="ln" style="width:82%"></div><div class="ln" style="width:64%"></div><div class="row3" style="margin-top:14px"><div>Proof</div><div>Demo</div><div class="on">Rollout</div></div></div></div>
+      <div class="r"><div class="mock"><span class="k">Recommended · Bigger bet</span><div id="sc-name" style="font-size:22px; font-weight:800; letter-spacing:-.05em; margin:4px 0 8px">Honest Splits</div><div class="ln" style="width:95%"></div><div class="ln" style="width:82%"></div><div class="ln" style="width:64%"></div><div class="row3" style="margin-top:14px"><div>Proof</div><div>Demo</div><div class="on">Rollout</div></div></div></div>
     </a>
 
     <footer class="foot"><span>Collab Lab · AI partner launch studio</span><span>Plans are hypothetical and not affiliated with any brand named.</span></footer>
@@ -426,6 +426,14 @@ const TYPES = {
   services:{label:"Services", sub:"Consultancies and integrators that deploy us"}
 };
 const TRIES = [["Anthropic","Strava","runners, riders and other athletes","product_in_ours"],["Anthropic","Duolingo","people learning a new language","model_in_product"],["OpenAI","Shopify","independent merchants","commerce"],["Anthropic","Deloitte","large enterprises","services"]];
+// A version of the homepage whose sample is Perplexity × Accenture, served at /perplexity-lab.
+const VARIANT = /^\/perplexity-lab\/?$/.test(location.pathname) ? {
+  sample:"perplexity-accenture", a:"Perplexity", b:"Accenture", name:"The Footnote Standard",
+  text:"A finished plan for a hypothetical alliance: three concepts, copy in both voices and a launch timed for the week after big-bank earnings.",
+  try:["Perplexity","Accenture","banks and financial services firms","services"]
+} : null;
+const DEFAULT_SAMPLE = VARIANT ? VARIANT.sample : "anthropic-strava";
+if (VARIANT) TRIES.unshift(VARIANT.try);
 const SIZE = {1:"Full launch", 2:"Standard launch", 3:"Light launch"};
 const LEVELS = ["Focused","Bigger bet","Ambitious"];
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -435,6 +443,11 @@ let current = null;
 const copyStore = [];
 
 $("site-tagline").textContent = TAGLINE;
+if (VARIANT) {
+  $("sc-title").innerHTML = `${VARIANT.a} <em>×</em> ${VARIANT.b}`;
+  $("sc-text").textContent = VARIANT.text; $("sc-name").textContent = VARIANT.name;
+  $("f-a").placeholder = VARIANT.a; $("f-b").placeholder = VARIANT.b; $("f-cust").placeholder = "Banks and financial services firms";
+}
 $("types").innerHTML = Object.entries(TYPES).map(([k,t], i) =>
   `<label class="opt"><input type="radio" name="type" value="${k}"${i===0?" checked":""}>${ICONS[k]}<b>${t.label}</b><span>${t.sub}</span></label>`).join("");
 $("tries").insertAdjacentHTML("beforeend", TRIES.map((t,i) => `<button type="button" data-try="${i}">${esc(t[0])} × ${esc(t[1])}</button>`).join(""));
@@ -574,6 +587,7 @@ function renderPlan(d){
 
     ${(P.facts||[]).length ? `<section class="block" id="facts"><div class="panel"><span class="k">What's real today</span><ul>${P.facts.map(f => `<li>${esc(f.fact)}${/^https?:\/\//.test(f.source || "") ? ` <a href="${esc(f.source)}" target="_blank" rel="noopener">Source</a>` : ""}</li>`).join("")}</ul><p class="months">Everything else in this plan is a recommendation.</p></div></section>` : ""}
 
+    ${d.full_page ? `<section class="block"><div class="panel"><span class="k">The commercial plan</span><p style="margin:6px 0 14px">Pipeline model, QBR tracker and the full alliance page for this sample.</p><a class="btn" href="${esc(d.full_page)}">Open the alliance plan <span class="arr">→</span></a></div></section>` : ""}
     <p class="footnote">${d.sample ? "Hypothetical plan made as a work sample. It is not affiliated with or endorsed by either company. " : ""}Copy is a draft for both teams to adapt and approve. Targets are set with the partner at kickoff.</p>
     <p class="status" id="status" role="status"></p>
     <section class="end-cta"><h2>Your pairing next.</h2><a class="btn primary" href="#build">Plan another launch <span class="arr">→</span></a></section>`;
@@ -614,7 +628,7 @@ function renderError(msg){
 // A finished plan can be shared as /?p=<file name in samples/>, e.g. /?p=anthropic-strava
 const SHARED_PLAN = (new URLSearchParams(location.search).get("p") || "").replace(/[^a-z0-9-]/gi, "");
 async function loadSample(name){
-  try { const r = await fetch(`samples/${typeof name === "string" && name ? name : "anthropic-strava"}.json`); if (!r.ok) throw new Error(); renderPlan(await r.json()); location.hash = "plan"; route(); window.scrollTo(0,0); }
+  try { const r = await fetch(`samples/${typeof name === "string" && name ? name : DEFAULT_SAMPLE}.json`); if (!r.ok) throw new Error(); renderPlan(await r.json()); location.hash = "plan"; route(); window.scrollTo(0,0); }
   catch(e){ $("form-err").textContent = "The sample could not load. Try again."; location.hash = "build"; route(); }
 }
 $("see-sample").addEventListener("click", () => loadSample());

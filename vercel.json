@@ -7,6 +7,10 @@
     {
       "source": "/perplexity",
       "destination": "/share/perplexity-accenture/index.html"
+    },
+    {
+      "source": "/perplexity-lab",
+      "destination": "/index.html"
     }
   ],
   "functions": {
