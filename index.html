@@ -663,7 +663,9 @@ function route(){
   ["plan","build","sample"].forEach(n => { const t = $("tab-" + n); n === on ? t.setAttribute("aria-current","page") : t.removeAttribute("aria-current"); });
 }
 window.addEventListener("hashchange", () => { if (location.hash === "#sample") { loadSample(); return; } route(); window.scrollTo(0,0); });
-if (SHARED_PLAN) loadSample(SHARED_PLAN); else if (location.hash === "#sample") loadSample(); else route();
+// Open the sample on #sample, on a reload of #plan (nothing is loaded yet), and on the Perplexity version unless #build is asked for.
+const OPEN_SAMPLE = location.hash === "#sample" || location.hash === "#plan" || (VARIANT && location.hash !== "#build");
+if (SHARED_PLAN) loadSample(SHARED_PLAN); else if (OPEN_SAMPLE) loadSample(); else route();
 </script>
 </body>
 </html>
